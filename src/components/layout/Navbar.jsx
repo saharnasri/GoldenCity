@@ -1,29 +1,43 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { FiMenu, FiX } from "react-icons/fi";
+import { ThemeToggle } from "../property/ThemToggle";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navigation = [
-    { name: 'Home', href: '/' },
-    { name: 'Properties', href: '/properties' },
-    { name: 'About', href: '/about' },
-    { name: 'FAQ', href: '/faq' },
-    { name: 'Blog', href: '/blog' },
+    { name: "Home", href: "/" },
+    { name: "Properties", href: "/properties" },
+    { name: "About", href: "/about" },
+    { name: "FAQ", href: "/faq" },
+    { name: "Blog", href: "/blog" },
   ];
 
   return (
-    <nav className="bg-white shadow-sm">
+    <nav className="bg-white dark:bg-secondary-900 shadow-sm transition-colors duration-300 ease-in-out">
       <div className="container">
         <div className="flex justify-between h-16">
           <div className="flex">
             <Link to="/" className="flex items-center">
-              <svg width="30" height="35" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="15" cy="20" r="10" stroke="#0682ff"/>
-                  <circle cx="15" cy="20" r="6" stroke="#0682ff" strokeWidth="3"/>
-              </svg>  
-              <span className="text-2xl font-bold text-primary-600 mt-1.5">GoldenCity</span>
+              <svg
+                width="30"
+                height="35"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle cx="15" cy="20" r="10" stroke="#0682ff" />
+                <circle
+                  cx="15"
+                  cy="20"
+                  r="6"
+                  stroke="#0682ff"
+                  strokeWidth="3"
+                />
+              </svg>
+              <span className="text-2xl font-bold text-primary-600 mt-1.5">
+                GoldenCity
+              </span>
             </Link>
           </div>
 
@@ -33,20 +47,18 @@ function Navbar() {
               <Link
                 key={item.name}
                 to={item.href}
-                className="text-secondary-600 hover:text-primary-600 px-3 py-2 text-sm font-medium"
+                className="text-secondary-600 hover:text-primary-600 dark:text-secondary-300 dark:hover:text-primary-600 px-3 py-2 text-sm font-medium"
               >
                 {item.name}
               </Link>
             ))}
-            <button
-              className="btn"
-            >
-              Connect
-            </button>
+            <ThemeToggle />
+            <button className="btn">Connect</button>
           </div>
 
           {/* Mobile menu button */}
           <div className="flex items-center md:hidden">
+            <ThemeToggle />
             <button
               type="button"
               className="text-secondary-600 hover:text-primary-600"
